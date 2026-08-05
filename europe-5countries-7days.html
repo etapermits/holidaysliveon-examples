@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Countries in 7 Days | Holidays Live On</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f6f8; color: #1a1a1a; }
+.hero { background: linear-gradient(135deg, #0C447C 0%, #185FA5 55%, #1D9E75 100%); padding: 3rem 1.5rem 2rem; color: white; text-align: center; }
+.hero h1 { font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem; }
+.hero .subtitle { font-size: 1rem; opacity: 0.88; margin-bottom: 1rem; line-height: 1.6; }
+.hero .meta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero .pill { background: rgba(255,255,255,0.18); border-radius: 20px; padding: 5px 16px; font-size: 13px; }
+.sample-ribbon { background: #111827; color: #fbbf24; text-align: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px; font-weight: 600; }
+.nav { background: white; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 100; }
+.nav-inner { max-width: 800px; margin: 0 auto; display: flex; overflow-x: auto; padding: 0 1rem; gap: 4px; }
+.nav-btn { padding: 14px 16px; font-size: 13px; font-weight: 500; color: #6b7280; border: none; background: none; cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.15s; }
+.nav-btn.active { color: #185FA5; border-bottom-color: #185FA5; }
+.nav-btn:hover:not(.active) { color: #1a1a1a; }
+.main { max-width: 800px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+.section { display: none; }
+.section.active { display: block; }
+.card { background: white; border-radius: 12px; border: 1px solid #e5e7eb; margin-bottom: 1rem; overflow: hidden; }
+.card-header { display: flex; align-items: center; gap: 14px; padding: 1.1rem 1.25rem; cursor: pointer; user-select: none; }
+.card-header:hover { background: #f9fafb; }
+.day-badge { min-width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; text-align: center; line-height: 1.2; }
+.card-title { flex: 1; }
+.card-title h3 { font-size: 15px; font-weight: 600; color: #111; }
+.card-title p { font-size: 12px; color: #6b7280; margin-top: 3px; }
+.chevron { font-size: 18px; color: #9ca3af; transition: transform 0.2s; }
+.card.open .chevron { transform: rotate(180deg); }
+.card-body { display: none; border-top: 1px solid #f0f0f0; }
+.card.open .card-body { display: block; }
+.stop { display: flex; gap: 14px; padding: 1rem 1.25rem; border-bottom: 1px solid #f3f4f6; }
+.stop:last-child { border-bottom: none; }
+.stop-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.stop-content h4 { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 4px; }
+.stop-content p { font-size: 13px; color: #4b5563; line-height: 1.65; }
+.stop-content .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.tag { font-size: 11px; padding: 2px 9px; border-radius: 10px; font-weight: 500; }
+.tag-nature { background: #dcfce7; color: #166534; }
+.tag-history { background: #dbeafe; color: #1e40af; }
+.tag-food { background: #fef3c7; color: #92400e; }
+.tag-market { background: #ede9fe; color: #5b21b6; }
+.tag-tip { background: #fee2e2; color: #991b1b; }
+.map-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #185FA5; text-decoration: none; margin-top: 6px; }
+.map-link:hover { text-decoration: underline; }
+.warning-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 1.25rem; font-size: 13px; color: #92400e; line-height: 1.6; }
+.info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 1.25rem; font-size: 13px; color: #1e40af; line-height: 1.6; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+.stat-card { background: white; border-radius: 10px; border: 1px solid #e5e7eb; padding: 1rem; }
+.stat-card .s-label { font-size: 11px; color: #9ca3af; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+.stat-card .s-value { font-size: 15px; font-weight: 600; color: #111; }
+.route-flow { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; }
+.route-flow h3 { font-size: 14px; font-weight: 600; margin-bottom: 1rem; color: #111; }
+.rf-stop { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 4px; }
+.rf-line { display: flex; flex-direction: column; align-items: center; width: 14px; flex-shrink: 0; }
+.rf-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; }
+.rf-conn { width: 2px; height: 30px; background: #d1d5db; }
+.rf-text h4 { font-size: 13px; font-weight: 600; color: #111; }
+.rf-text p { font-size: 11px; color: #9ca3af; }
+.tip-section { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; }
+.tip-section h3 { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+.tip-section ul { padding-left: 1.2rem; }
+.tip-section li { font-size: 13px; color: #4b5563; line-height: 1.7; margin-bottom: 4px; }
+.tip-section p { font-size: 13px; color: #4b5563; line-height: 1.7; }
+.section-intro { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; font-size: 13px; color: #4b5563; line-height: 1.7; }
+.section-intro strong { color: #111; font-weight: 600; }
+.from-philip { background: #f0f9ff; border-left: 3px solid #185FA5; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin-top: 0.75rem; font-size: 13px; color: #1e3a5f; font-style: italic; line-height: 1.6; }
+.transport-toggle { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; }
+.transport-toggle h3 { font-size: 14px; font-weight: 600; margin-bottom: 0.9rem; color: #111; }
+.tt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tt-option { border: 1px solid #e5e7eb; border-radius: 10px; padding: 0.9rem; }
+.tt-option .tt-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+.tt-option.road .tt-label { color: #92400e; }
+.tt-option.train .tt-label { color: #1e40af; }
+.tt-option p { font-size: 12.5px; color: #4b5563; line-height: 1.55; }
+.cta-block { background: #111827; color: white; border-radius: 12px; padding: 1.5rem; text-align: center; margin-top: 1.5rem; }
+.cta-block h3 { font-size: 16px; margin-bottom: 6px; }
+.cta-block p { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 14px; }
+.cta-block a { display: inline-block; background: #185FA5; color: white; padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; }
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.4rem; }
+  .main { padding: 1rem 0.75rem 4rem; }
+  .tt-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">Sample Route &middot; Not Fixed &middot; Built From Scratch For You</div>
+<div class="hero">
+  <h1>🇪🇺 Five Countries, Seven Days</h1>
+  <p class="subtitle">Paris, Brussels, Amsterdam, Cologne, and Zurich &mdash; connected by fast, direct rail.</p>
+  <div class="meta"><span class="pill">7 Days</span><span class="pill">5 Countries</span><span class="pill">Rail-first</span></div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner"><button class="nav-btn active" onclick="showSection('overview',this)">Overview</button><button class="nav-btn" onclick="showSection('d12sec',this)">Paris</button><button class="nav-btn" onclick="showSection('d3sec',this)">Brussels</button><button class="nav-btn" onclick="showSection('d4sec',this)">Amsterdam</button><button class="nav-btn" onclick="showSection('d5sec',this)">Cologne</button><button class="nav-btn" onclick="showSection('d67sec',this)">Zurich</button><button class="nav-btn" onclick="showSection('tips',this)">Tips</button></div>
+</div>
+
+<div class="main">
+
+<div id="overview" class="section active">
+  <div class="overview-grid">
+    <div class="stat-card"><div class="s-label">Duration</div><div class="s-value">7 Days</div></div>
+    <div class="stat-card"><div class="s-label">Countries</div><div class="s-value">5 &mdash; France, Belgium, Netherlands, Germany, Switzerland</div></div>
+    <div class="stat-card"><div class="s-label">Style</div><div class="s-value">Fast-moving, city to city</div></div>
+    <div class="stat-card"><div class="s-label">Transport</div><div class="s-value">High-speed rail or self-drive</div></div>
+  </div>
+  <div class="route-flow">
+    <h3>The route</h3>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#185FA5;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>Paris, France</h4><p>Day 1&ndash;2 &middot; Start here</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#7C3AED;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>Brussels, Belgium</h4><p>Day 3 &middot; A short hop north</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#1D9E75;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>Amsterdam, Netherlands</h4><p>Day 4 &middot; Canals and museums</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#059669;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>Cologne, Germany</h4><p>Day 5 &middot; The cathedral city</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#0C447C;"></div></div><div class="rf-text"><h4>Zurich, Switzerland</h4><p>Day 6&ndash;7 &middot; The Alps as a finale</p></div></div>
+  </div>
+  <div class="transport-toggle">
+    <h3>🚄🚗 Rail or road</h3>
+    <div class="tt-grid">
+      <div class="tt-option train"><div class="tt-label">By Train</div><p>The stronger option for this route &mdash; Paris&ndash;Brussels&ndash;Amsterdam&ndash;Cologne&ndash;Zurich are all connected by direct high-speed rail (Thalys, ICE, TGV Lyria), city centre to city centre, no parking or border admin.</p></div>
+      <div class="tt-option road"><div class="tt-label">By Car</div><p>Doable and gives more flexibility for detours, but border-to-border driving across five countries in a week is tiring, and city-centre parking in Paris and Amsterdam is expensive and scarce.</p></div>
+    </div>
+  </div>
+  <div class="from-philip">"Five countries in seven days is fast &mdash; this route works because every leg is a genuinely short, comfortable train ride, not a slog. If you'd rather go deeper into two or three places instead of five, tell us and we'll slow it right down."</div>
+</div><div id="d12sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#dbeafe; color:#1e40af;">Day 1&ndash;2</div>
+      <div class="card-title"><h3>Paris, France</h3><p>Start here</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dbeafe;">🗼</div>
+        <div class="stop-content">
+          <h4>Eiffel Tower &amp; the Seine</h4>
+          <p>Book ahead for the tower itself, or skip the queue and see it just as well from the Trocadéro gardens across the river.</p>
+          <div class="tags"><span class="tag tag-history">Landmark</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Eiffel+Tower" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#ede9fe;">🖼️</div>
+        <div class="stop-content">
+          <h4>The Louvre</h4>
+          <p>The world's most visited museum. Pick two or three wings rather than trying to see all of it &mdash; it's larger than a single day allows.</p>
+          <div class="tags"><span class="tag tag-history">Museum</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=The+Louvre" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#fef3c7;">🥐</div>
+        <div class="stop-content">
+          <h4>Le Marais</h4>
+          <p>Narrow medieval streets, boutiques, and some of the best bakeries in the city. Good for an unhurried final evening before the train north.</p>
+          <div class="tags"><span class="tag tag-food">Neighbourhood</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Le+Marais+Paris" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div><div id="d3sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#ede9fe; color:#5b21b6;">Day 3</div>
+      <div class="card-title"><h3>Brussels, Belgium</h3><p>A short hop north by train</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#ede9fe;">🏛️</div>
+        <div class="stop-content">
+          <h4>Grand Place</h4>
+          <p>One of the most ornate town squares in Europe, UNESCO-listed, ringed by guild halls dating to the 17th century.</p>
+          <div class="tags"><span class="tag tag-history">UNESCO</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Grand+Place+Brussels" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#fef3c7;">🍫</div>
+        <div class="stop-content">
+          <h4>Chocolate &amp; waffles</h4>
+          <p>Belgium does both better than anywhere &mdash; a chocolate shop crawl through the streets around the Grand Place is a very pleasant way to spend an afternoon.</p>
+          <div class="tags"><span class="tag tag-food">Local specialty</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Brussels+chocolate" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div><div id="d4sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#dcfce7; color:#166534;">Day 4</div>
+      <div class="card-title"><h3>Amsterdam, Netherlands</h3><p>Canals and museums</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dcfce7;">🚤</div>
+        <div class="stop-content">
+          <h4>Canal cruise</h4>
+          <p>The 17th-century canal ring is a UNESCO World Heritage site &mdash; a boat cruise is the easiest way to see it in a short visit.</p>
+          <div class="tags"><span class="tag tag-nature">Canals</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Amsterdam+canals" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#ede9fe;">🎨</div>
+        <div class="stop-content">
+          <h4>Van Gogh Museum or Rijksmuseum</h4>
+          <p>Either is worth half a day; book timed tickets in advance as both sell out, especially in summer.</p>
+          <div class="tags"><span class="tag tag-history">Museum</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Van+Gogh+Museum" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div><div id="d5sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#fee2e2; color:#991b1b;">Day 5</div>
+      <div class="card-title"><h3>Cologne, Germany</h3><p>The cathedral city</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#fee2e2;">⛪</div>
+        <div class="stop-content">
+          <h4>Cologne Cathedral</h4>
+          <p>A Gothic masterpiece begun in 1248 and only completed in 1880 &mdash; twin spires visible across the whole city. Climb the south tower for the view if you have the legs for 533 steps.</p>
+          <div class="tags"><span class="tag tag-history">Gothic</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Cologne+Cathedral" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#fef3c7;">🍺</div>
+        <div class="stop-content">
+          <h4>Altstadt &amp; a Kölsch</h4>
+          <p>The old town along the Rhine, and the local Kölsch beer served in small glasses that keep arriving until you put a coaster on top of your glass.</p>
+          <div class="tags"><span class="tag tag-food">Local specialty</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Cologne+Altstadt" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div><div id="d67sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#0C447C; color:white;">Day 6&ndash;7</div>
+      <div class="card-title"><h3>Zurich, Switzerland</h3><p>The Alps as a finale</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dbeafe;">🏔️</div>
+        <div class="stop-content">
+          <h4>Lake Zurich &amp; the Old Town</h4>
+          <p>A calm final stop &mdash; the lake, the pastel Old Town, and (if time allows) a short train up into the nearby Alps for a proper mountain view before flying home.</p>
+          <div class="tags"><span class="tag tag-nature">Lake &amp; mountains</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Lake+Zurich" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div><div id="tips" class="section"><div class="tip-section"><h3>🚄 Rail passes</h3><ul><li>A Eurail Global Pass covers all five countries and is worth it for this route &mdash; reserve seats on Thalys/TGV/ICE legs in advance, reservations aren't always included</li><li>Buying point-to-point tickets 2&ndash;3 months ahead is often cheaper than a pass</li></ul></div><div class="tip-section"><h3>💶 Currency</h3><ul><li>Eurozone throughout except Switzerland (Swiss francs) &mdash; a card that doesn't charge foreign transaction fees saves the hassle of two currencies</li></ul></div><div class="tip-section"><h3>🧳 Packing light</h3><ul><li>Five cities in seven days means changing accommodation constantly &mdash; one carry-on each keeps the train transfers painless</li></ul></div></div>
+<div class="cta-block">
+  <h3>Want a route built exactly like this &mdash; for you?</h3>
+  <p>This is one example. Tell us your dates, your pace, and what you're drawn to, and we build a route from scratch around it.</p>
+  <a href="../index.html#consult">Start Your Route &rarr;</a>
+</div>
+</div>
+
+<div style="background:#0C447C; color:rgba(255,255,255,0.7); text-align:center; padding:1.5rem; font-size:12px; margin-top:2rem;">
+  Holidays Live On &middot; A sample itinerary, not a fixed package<br>
+  <span style="color:rgba(255,255,255,0.5);">Every route is built from scratch, around you.</span>
+</div>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function toggle(header) {
+  header.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>

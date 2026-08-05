@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Days in Toronto | Holidays Live On</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f6f8; color: #1a1a1a; }
+.hero { background: linear-gradient(135deg, #0C447C 0%, #185FA5 55%, #1D9E75 100%); padding: 3rem 1.5rem 2rem; color: white; text-align: center; }
+.hero h1 { font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem; }
+.hero .subtitle { font-size: 1rem; opacity: 0.88; margin-bottom: 1rem; line-height: 1.6; }
+.hero .meta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero .pill { background: rgba(255,255,255,0.18); border-radius: 20px; padding: 5px 16px; font-size: 13px; }
+.sample-ribbon { background: #111827; color: #fbbf24; text-align: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px; font-weight: 600; }
+.nav { background: white; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 100; }
+.nav-inner { max-width: 800px; margin: 0 auto; display: flex; overflow-x: auto; padding: 0 1rem; gap: 4px; }
+.nav-btn { padding: 14px 16px; font-size: 13px; font-weight: 500; color: #6b7280; border: none; background: none; cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.15s; }
+.nav-btn.active { color: #185FA5; border-bottom-color: #185FA5; }
+.nav-btn:hover:not(.active) { color: #1a1a1a; }
+.main { max-width: 800px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+.section { display: none; }
+.section.active { display: block; }
+.card { background: white; border-radius: 12px; border: 1px solid #e5e7eb; margin-bottom: 1rem; overflow: hidden; }
+.card-header { display: flex; align-items: center; gap: 14px; padding: 1.1rem 1.25rem; cursor: pointer; user-select: none; }
+.card-header:hover { background: #f9fafb; }
+.day-badge { min-width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; text-align: center; line-height: 1.2; }
+.card-title { flex: 1; }
+.card-title h3 { font-size: 15px; font-weight: 600; color: #111; }
+.card-title p { font-size: 12px; color: #6b7280; margin-top: 3px; }
+.chevron { font-size: 18px; color: #9ca3af; transition: transform 0.2s; }
+.card.open .chevron { transform: rotate(180deg); }
+.card-body { display: none; border-top: 1px solid #f0f0f0; }
+.card.open .card-body { display: block; }
+.stop { display: flex; gap: 14px; padding: 1rem 1.25rem; border-bottom: 1px solid #f3f4f6; }
+.stop:last-child { border-bottom: none; }
+.stop-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.stop-content h4 { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 4px; }
+.stop-content p { font-size: 13px; color: #4b5563; line-height: 1.65; }
+.stop-content .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.tag { font-size: 11px; padding: 2px 9px; border-radius: 10px; font-weight: 500; }
+.tag-nature { background: #dcfce7; color: #166534; }
+.tag-history { background: #dbeafe; color: #1e40af; }
+.tag-food { background: #fef3c7; color: #92400e; }
+.tag-market { background: #ede9fe; color: #5b21b6; }
+.tag-tip { background: #fee2e2; color: #991b1b; }
+.map-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #185FA5; text-decoration: none; margin-top: 6px; }
+.map-link:hover { text-decoration: underline; }
+.warning-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 1.25rem; font-size: 13px; color: #92400e; line-height: 1.6; }
+.info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 1.25rem; font-size: 13px; color: #1e40af; line-height: 1.6; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+.stat-card { background: white; border-radius: 10px; border: 1px solid #e5e7eb; padding: 1rem; }
+.stat-card .s-label { font-size: 11px; color: #9ca3af; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+.stat-card .s-value { font-size: 15px; font-weight: 600; color: #111; }
+.route-flow { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; }
+.route-flow h3 { font-size: 14px; font-weight: 600; margin-bottom: 1rem; color: #111; }
+.rf-stop { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 4px; }
+.rf-line { display: flex; flex-direction: column; align-items: center; width: 14px; flex-shrink: 0; }
+.rf-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; }
+.rf-conn { width: 2px; height: 30px; background: #d1d5db; }
+.rf-text h4 { font-size: 13px; font-weight: 600; color: #111; }
+.rf-text p { font-size: 11px; color: #9ca3af; }
+.tip-section { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; }
+.tip-section h3 { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+.tip-section ul { padding-left: 1.2rem; }
+.tip-section li { font-size: 13px; color: #4b5563; line-height: 1.7; margin-bottom: 4px; }
+.tip-section p { font-size: 13px; color: #4b5563; line-height: 1.7; }
+.section-intro { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; font-size: 13px; color: #4b5563; line-height: 1.7; }
+.section-intro strong { color: #111; font-weight: 600; }
+.from-philip { background: #f0f9ff; border-left: 3px solid #185FA5; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin-top: 0.75rem; font-size: 13px; color: #1e3a5f; font-style: italic; line-height: 1.6; }
+.transport-toggle { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; }
+.transport-toggle h3 { font-size: 14px; font-weight: 600; margin-bottom: 0.9rem; color: #111; }
+.tt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tt-option { border: 1px solid #e5e7eb; border-radius: 10px; padding: 0.9rem; }
+.tt-option .tt-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+.tt-option.road .tt-label { color: #92400e; }
+.tt-option.train .tt-label { color: #1e40af; }
+.tt-option p { font-size: 12.5px; color: #4b5563; line-height: 1.55; }
+.cta-block { background: #111827; color: white; border-radius: 12px; padding: 1.5rem; text-align: center; margin-top: 1.5rem; }
+.cta-block h3 { font-size: 16px; margin-bottom: 6px; }
+.cta-block p { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 14px; }
+.cta-block a { display: inline-block; background: #185FA5; color: white; padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; }
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.4rem; }
+  .main { padding: 1rem 0.75rem 4rem; }
+  .tt-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">Sample Route &middot; Not Fixed &middot; Built From Scratch For You</div>
+<div class="hero">
+  <h1>🇨🇦 Five Days in Toronto</h1>
+  <p class="subtitle">Downtown, the Islands, Toronto's best neighbourhoods, and a day trip to Niagara Falls.</p>
+  <div class="meta"><span class="pill">5 Days</span><span class="pill">One City</span><span class="pill">Niagara Included</span></div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner"><button class="nav-btn active" onclick="showSection('overview',this)">Overview</button><button class="nav-btn" onclick="showSection('d12sec',this)">Downtown</button><button class="nav-btn" onclick="showSection('d3sec',this)">Neighbourhoods</button><button class="nav-btn" onclick="showSection('d4sec',this)">Culture</button><button class="nav-btn" onclick="showSection('d5sec',this)">Niagara</button><button class="nav-btn" onclick="showSection('tips',this)">Tips</button></div>
+</div>
+
+<div class="main">
+
+<div id="overview" class="section active">
+  <div class="overview-grid">
+    <div class="stat-card"><div class="s-label">Duration</div><div class="s-value">5 Days</div></div>
+    <div class="stat-card"><div class="s-label">Base</div><div class="s-value">Downtown, walkable + transit</div></div>
+    <div class="stat-card"><div class="s-label">Highlight</div><div class="s-value">CN Tower, Islands, neighbourhoods</div></div>
+    <div class="stat-card"><div class="s-label">Transport</div><div class="s-value">TTC subway/streetcar or car</div></div>
+  </div>
+  <div class="route-flow">
+    <h3>How the week breaks down</h3>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#DC2626;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>Downtown &amp; the Waterfront</h4><p>Days 1&ndash;2 &middot; CN Tower, harbourfront, the Islands</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#7C3AED;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>Neighbourhoods</h4><p>Day 3 &middot; Kensington Market, Distillery District</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#1D9E75;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>Culture &amp; Museums</h4><p>Day 4 &middot; ROM, AGO, or a Blue Jays game</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#0C447C;"></div></div><div class="rf-text"><h4>Niagara Falls day trip</h4><p>Day 5 &middot; An easy return trip south</p></div></div>
+  </div>
+  <div class="transport-toggle">
+    <h3>🚇 Getting around</h3>
+    <div class="tt-grid">
+      <div class="tt-option train"><div class="tt-label">By TTC</div><p>Downtown Toronto is compact and the subway/streetcar network (TTC) covers it well &mdash; a day pass is cheap and parking downtown is expensive.</p></div>
+      <div class="tt-option road"><div class="tt-label">By Car</div><p>Only worth renting for the Niagara Falls day trip (about 90 minutes each way) &mdash; otherwise a car in downtown Toronto is more hassle than help.</p></div>
+    </div>
+  </div>
+  <div class="from-philip">"Toronto rewards a mix of the obvious and the overlooked &mdash; the CN Tower view is worth it once, but Kensington Market and the Distillery District are where the city actually feels lived-in."</div>
+</div><div id="d12sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#fee2e2; color:#991b1b;">Day 1&ndash;2</div>
+      <div class="card-title"><h3>Downtown &amp; the Waterfront</h3><p>CN Tower, harbourfront, Toronto Islands</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#fee2e2;">🗼</div>
+        <div class="stop-content">
+          <h4>CN Tower</h4>
+          <p>553 metres tall, the city's defining landmark. The glass floor is genuinely unsettling; go at sunset for the best light over Lake Ontario.</p>
+          <div class="tags"><span class="tag tag-tip">Landmark</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=CN+Tower+Toronto" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#dbeafe;">⛴️</div>
+        <div class="stop-content">
+          <h4>Toronto Islands</h4>
+          <p>A short ferry ride from the downtown harbourfront to a car-free chain of islands with beaches and skyline views back at the city.</p>
+          <div class="tags"><span class="tag tag-nature">Islands</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Toronto+Islands" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#dcfce7;">🏒</div>
+        <div class="stop-content">
+          <h4>Harbourfront walk</h4>
+          <p>A flat, easy walk along Lake Ontario past marinas and public art &mdash; a good low-key first evening after arriving.</p>
+          <div class="tags"><span class="tag tag-nature">Waterfront</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Harbourfront+Toronto" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div><div id="d3sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#ede9fe; color:#5b21b6;">Day 3</div>
+      <div class="card-title"><h3>Neighbourhoods</h3><p>Kensington Market, Distillery District</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#ede9fe;">🛍️</div>
+        <div class="stop-content">
+          <h4>Kensington Market</h4>
+          <p>A dense, colourful grid of vintage shops, food stalls, and street art &mdash; Toronto's most bohemian corner, best explored without a fixed plan.</p>
+          <div class="tags"><span class="tag tag-market">Market</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Kensington+Market+Toronto" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#fef3c7;">🏭</div>
+        <div class="stop-content">
+          <h4>Distillery District</h4>
+          <p>Cobblestone streets and restored Victorian industrial buildings, now galleries, cafes, and shops. Car-free and easy to wander for an afternoon.</p>
+          <div class="tags"><span class="tag tag-history">Historic</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Distillery+District+Toronto" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div><div id="d4sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#dcfce7; color:#166534;">Day 4</div>
+      <div class="card-title"><h3>Culture &amp; Museums</h3><p>ROM, AGO, or a Blue Jays game</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dcfce7;">🦖</div>
+        <div class="stop-content">
+          <h4>Royal Ontario Museum (ROM)</h4>
+          <p>Canada's largest museum, known for its striking crystal-shaped extension and strong natural history and world culture collections.</p>
+          <div class="tags"><span class="tag tag-history">Museum</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Royal+Ontario+Museum" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#ede9fe;">🎨</div>
+        <div class="stop-content">
+          <h4>Art Gallery of Ontario (AGO)</h4>
+          <p>A major collection including the world's largest public holding of Henry Moore sculptures, in a building redesigned by Frank Gehry, who grew up in Toronto.</p>
+          <div class="tags"><span class="tag tag-history">Art</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Art+Gallery+of+Ontario" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div><div id="d5sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#0C447C; color:white;">Day 5</div>
+      <div class="card-title"><h3>Niagara Falls day trip</h3><p>An easy return trip south</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dbeafe;">💦</div>
+        <div class="stop-content">
+          <h4>Niagara Falls</h4>
+          <p>About 90 minutes from downtown by car or organised tour bus. The Canadian side has the better view of the Falls &mdash; allow a full day including travel time.</p>
+          <div class="tags"><span class="tag tag-nature">Waterfall</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Niagara+Falls+Canada" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div><div id="tips" class="section"><div class="tip-section"><h3>🎫 Booking ahead</h3><ul><li>CN Tower tickets are cheaper and faster booked online in advance</li><li>Blue Jays tickets (April&ndash;October) sell out fast for weekend games</li></ul></div><div class="tip-section"><h3>🚇 Getting around</h3><ul><li>A Presto card covers subway, streetcar, and bus &mdash; tap on, tap off</li><li>Ride-share is easy and inexpensive for evenings</li></ul></div><div class="tip-section"><h3>☔ Weather</h3><ul><li>Summers are warm and humid; winters are genuinely cold &mdash; pack accordingly</li><li>Much of downtown connects via the PATH, an underground walkway, useful in bad weather</li></ul></div></div>
+<div class="cta-block">
+  <h3>Want a route built exactly like this &mdash; for you?</h3>
+  <p>This is one example. Tell us your dates, your pace, and what you're drawn to, and we build a route from scratch around it.</p>
+  <a href="../index.html#consult">Start Your Route &rarr;</a>
+</div>
+</div>
+
+<div style="background:#0C447C; color:rgba(255,255,255,0.7); text-align:center; padding:1.5rem; font-size:12px; margin-top:2rem;">
+  Holidays Live On &middot; A sample itinerary, not a fixed package<br>
+  <span style="color:rgba(255,255,255,0.5);">Every route is built from scratch, around you.</span>
+</div>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function toggle(header) {
+  header.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>

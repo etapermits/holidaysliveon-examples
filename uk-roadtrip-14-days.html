@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>14-Day UK Road Trip | Holidays Live On</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f4f6f8; color: #1a1a1a; }
+.hero { background: linear-gradient(135deg, #0C447C 0%, #185FA5 55%, #1D9E75 100%); padding: 3rem 1.5rem 2rem; color: white; text-align: center; }
+.hero h1 { font-size: 2rem; font-weight: 600; margin-bottom: 0.5rem; }
+.hero .subtitle { font-size: 1rem; opacity: 0.88; margin-bottom: 1rem; line-height: 1.6; }
+.hero .meta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.hero .pill { background: rgba(255,255,255,0.18); border-radius: 20px; padding: 5px 16px; font-size: 13px; }
+.sample-ribbon { background: #111827; color: #fbbf24; text-align: center; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px; font-weight: 600; }
+.nav { background: white; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; z-index: 100; }
+.nav-inner { max-width: 800px; margin: 0 auto; display: flex; overflow-x: auto; padding: 0 1rem; gap: 4px; }
+.nav-btn { padding: 14px 16px; font-size: 13px; font-weight: 500; color: #6b7280; border: none; background: none; cursor: pointer; white-space: nowrap; border-bottom: 2px solid transparent; transition: all 0.15s; }
+.nav-btn.active { color: #185FA5; border-bottom-color: #185FA5; }
+.nav-btn:hover:not(.active) { color: #1a1a1a; }
+.main { max-width: 800px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+.section { display: none; }
+.section.active { display: block; }
+.card { background: white; border-radius: 12px; border: 1px solid #e5e7eb; margin-bottom: 1rem; overflow: hidden; }
+.card-header { display: flex; align-items: center; gap: 14px; padding: 1.1rem 1.25rem; cursor: pointer; user-select: none; }
+.card-header:hover { background: #f9fafb; }
+.day-badge { min-width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex-shrink: 0; text-align: center; line-height: 1.2; }
+.card-title { flex: 1; }
+.card-title h3 { font-size: 15px; font-weight: 600; color: #111; }
+.card-title p { font-size: 12px; color: #6b7280; margin-top: 3px; }
+.chevron { font-size: 18px; color: #9ca3af; transition: transform 0.2s; }
+.card.open .chevron { transform: rotate(180deg); }
+.card-body { display: none; border-top: 1px solid #f0f0f0; }
+.card.open .card-body { display: block; }
+.stop { display: flex; gap: 14px; padding: 1rem 1.25rem; border-bottom: 1px solid #f3f4f6; }
+.stop:last-child { border-bottom: none; }
+.stop-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.stop-content h4 { font-size: 14px; font-weight: 600; color: #111; margin-bottom: 4px; }
+.stop-content p { font-size: 13px; color: #4b5563; line-height: 1.65; }
+.stop-content .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.tag { font-size: 11px; padding: 2px 9px; border-radius: 10px; font-weight: 500; }
+.tag-nature { background: #dcfce7; color: #166534; }
+.tag-history { background: #dbeafe; color: #1e40af; }
+.tag-food { background: #fef3c7; color: #92400e; }
+.tag-market { background: #ede9fe; color: #5b21b6; }
+.tag-tip { background: #fee2e2; color: #991b1b; }
+.map-link { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #185FA5; text-decoration: none; margin-top: 6px; }
+.map-link:hover { text-decoration: underline; }
+.warning-box { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 1.25rem; font-size: 13px; color: #92400e; line-height: 1.6; }
+.info-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 1.25rem; font-size: 13px; color: #1e40af; line-height: 1.6; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.25rem; }
+.stat-card { background: white; border-radius: 10px; border: 1px solid #e5e7eb; padding: 1rem; }
+.stat-card .s-label { font-size: 11px; color: #9ca3af; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px; }
+.stat-card .s-value { font-size: 15px; font-weight: 600; color: #111; }
+.route-flow { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; }
+.route-flow h3 { font-size: 14px; font-weight: 600; margin-bottom: 1rem; color: #111; }
+.rf-stop { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 4px; }
+.rf-line { display: flex; flex-direction: column; align-items: center; width: 14px; flex-shrink: 0; }
+.rf-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; }
+.rf-conn { width: 2px; height: 30px; background: #d1d5db; }
+.rf-text h4 { font-size: 13px; font-weight: 600; color: #111; }
+.rf-text p { font-size: 11px; color: #9ca3af; }
+.tip-section { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; }
+.tip-section h3 { font-size: 15px; font-weight: 600; color: #111; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 8px; }
+.tip-section ul { padding-left: 1.2rem; }
+.tip-section li { font-size: 13px; color: #4b5563; line-height: 1.7; margin-bottom: 4px; }
+.tip-section p { font-size: 13px; color: #4b5563; line-height: 1.7; }
+.section-intro { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; font-size: 13px; color: #4b5563; line-height: 1.7; }
+.section-intro strong { color: #111; font-weight: 600; }
+.from-philip { background: #f0f9ff; border-left: 3px solid #185FA5; padding: 0.75rem 1rem; border-radius: 0 8px 8px 0; margin-top: 0.75rem; font-size: 13px; color: #1e3a5f; font-style: italic; line-height: 1.6; }
+.transport-toggle { background: white; border-radius: 12px; border: 1px solid #e5e7eb; padding: 1.25rem; margin-bottom: 1rem; }
+.transport-toggle h3 { font-size: 14px; font-weight: 600; margin-bottom: 0.9rem; color: #111; }
+.tt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tt-option { border: 1px solid #e5e7eb; border-radius: 10px; padding: 0.9rem; }
+.tt-option .tt-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 6px; }
+.tt-option.road .tt-label { color: #92400e; }
+.tt-option.train .tt-label { color: #1e40af; }
+.tt-option p { font-size: 12.5px; color: #4b5563; line-height: 1.55; }
+.cta-block { background: #111827; color: white; border-radius: 12px; padding: 1.5rem; text-align: center; margin-top: 1.5rem; }
+.cta-block h3 { font-size: 16px; margin-bottom: 6px; }
+.cta-block p { font-size: 13px; color: rgba(255,255,255,0.7); margin-bottom: 14px; }
+.cta-block a { display: inline-block; background: #185FA5; color: white; padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 600; text-decoration: none; }
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.4rem; }
+  .main { padding: 1rem 0.75rem 4rem; }
+  .tt-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="sample-ribbon">Sample Route &middot; Not Fixed &middot; Built From Scratch For You</div>
+<div class="hero">
+  <h1>🇬🇧 14 Days Around the UK</h1>
+  <p class="subtitle">A full loop by road or rail &mdash; London, the Cotswolds, Wales, the Lakes, Scotland, and York.</p>
+  <div class="meta"><span class="pill">14 Days</span><span class="pill">Road or Rail</span><span class="pill">Full Loop</span></div>
+</div>
+
+<div class="nav">
+  <div class="nav-inner"><button class="nav-btn active" onclick="showSection('overview',this)">Overview</button><button class="nav-btn" onclick="showSection('d12sec',this)">London</button><button class="nav-btn" onclick="showSection('d34sec',this)">Cotswolds</button><button class="nav-btn" onclick="showSection('d56sec',this)">Wales</button><button class="nav-btn" onclick="showSection('d78sec',this)">Lake District</button><button class="nav-btn" onclick="showSection('d911sec',this)">Scotland</button><button class="nav-btn" onclick="showSection('d1213sec',this)">York</button><button class="nav-btn" onclick="showSection('d14sec',this)">Home</button><button class="nav-btn" onclick="showSection('tips',this)">Tips</button></div>
+</div>
+
+<div class="main">
+
+<div id="overview" class="section active">
+  <div class="overview-grid">
+    <div class="stat-card"><div class="s-label">Duration</div><div class="s-value">14 Days</div></div>
+    <div class="stat-card"><div class="s-label">Route</div><div class="s-value">London &rarr; Cotswolds &rarr; Wales &rarr; Lakes &rarr; Scotland &rarr; York &rarr; London</div></div>
+    <div class="stat-card"><div class="s-label">Distance</div><div class="s-value">~1,100 miles by road</div></div>
+    <div class="stat-card"><div class="s-label">Transport</div><div class="s-value">Self-drive or rail pass</div></div>
+  </div>
+  <div class="route-flow">
+    <h3>The full loop</h3>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#185FA5;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>London</h4><p>Days 1&ndash;2 &middot; Start here</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#7C3AED;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>The Cotswolds</h4><p>Days 3&ndash;4 &middot; Villages and honey-coloured stone</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#1D9E75;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>Wales &amp; Snowdonia</h4><p>Days 5&ndash;6 &middot; Castles and mountains</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#059669;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>The Lake District</h4><p>Days 7&ndash;8 &middot; Fells and water</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#0C447C;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>Edinburgh &amp; the Highlands</h4><p>Days 9&ndash;11 &middot; The longest leg</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#DC2626;"></div><div class="rf-conn"></div></div><div class="rf-text"><h4>York</h4><p>Days 12&ndash;13 &middot; Medieval streets on the way south</p></div></div>
+    <div class="rf-stop"><div class="rf-line"><div class="rf-dot" style="background:#185FA5;"></div></div><div class="rf-text"><h4>Back to London</h4><p>Day 14 &middot; Loop closes</p></div></div>
+  </div>
+  <div class="transport-toggle">
+    <h3>🚗🚆 Road or Rail &mdash; both work</h3>
+    <div class="tt-grid">
+      <div class="tt-option road"><div class="tt-label">By Car</div><p>A hire car gives you the Cotswolds villages and rural Wales properly &mdash; both are hard to reach well by train. Automatic transmission costs more to hire; book ahead in summer.</p></div>
+      <div class="tt-option train"><div class="tt-label">By Train</div><p>A BritRail pass covers the whole loop and is genuinely relaxing over two weeks &mdash; no parking, no driving fatigue, and you can work or nap between legs. The Cotswolds need local buses or taxis from the nearest station.</p></div>
+    </div>
+  </div>
+  <div class="from-philip">"Two weeks is enough to see six very different Britains without rushing any of them. This route front-loads the gentle stuff and saves Scotland &mdash; the biggest leg &mdash; for the middle, when you're properly settled into the trip. Yours would look different depending on what you actually want to see."</div>
+</div>
+<div id="d12sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#dbeafe; color:#1e40af;">Day 1&ndash;2</div>
+      <div class="card-title"><h3>London</h3><p>Ease in before the road starts</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dbeafe;">🏛️</div>
+        <div class="stop-content">
+          <h4>Westminster &amp; the South Bank</h4>
+          <p>Two easy days to adjust before the driving or train legs begin &mdash; see the London Day guide for a full breakdown.</p>
+          <div class="tags"><span class="tag tag-history">History</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Westminster+London" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div id="d34sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#fef3c7; color:#92400e;">Day 3&ndash;4</div>
+      <div class="card-title"><h3>The Cotswolds</h3><p>Honey-stone villages, no fixed route</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#fef3c7;">🏘️</div>
+        <div class="stop-content">
+          <h4>Bourton-on-the-Water &amp; Bibury</h4>
+          <p>Two of the most photographed villages in England &mdash; low bridges over shallow rivers, golden Cotswold stone throughout. Best reached by car; buses are infrequent.</p>
+          <div class="tags"><span class="tag tag-nature">Villages</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Bibury+Cotswolds" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#dcfce7;">🐑</div>
+        <div class="stop-content">
+          <h4>Country walks</h4>
+          <p>The Cotswold Way passes through rolling sheep country between villages &mdash; even a short two-hour stretch gives a real feel for the region.</p>
+          <div class="tags"><span class="tag tag-nature">Walking</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Cotswold+Way" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div id="d56sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#dcfce7; color:#166534;">Day 5&ndash;6</div>
+      <div class="card-title"><h3>Wales &amp; Snowdonia</h3><p>Castles and mountains</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dbeafe;">🏰</div>
+        <div class="stop-content">
+          <h4>Conwy Castle</h4>
+          <p>One of the finest surviving medieval castles in Europe, built by Edward I in the 1280s. Walk the complete town walls for the best views.</p>
+          <div class="tags"><span class="tag tag-history">Castle</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Conwy+Castle" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#dcfce7;">⛰️</div>
+        <div class="stop-content">
+          <h4>Snowdon (Yr Wyddfa)</h4>
+          <p>Wales's highest peak. Walk it if you're prepared, or take the mountain railway to the summit for the same view with none of the climb.</p>
+          <div class="tags"><span class="tag tag-nature">Mountain</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Snowdon" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div id="d78sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#dcfce7; color:#166534;">Day 7&ndash;8</div>
+      <div class="card-title"><h3>The Lake District</h3><p>Fells, water, and slow mornings</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dcfce7;">🚶</div>
+        <div class="stop-content">
+          <h4>Ambleside &amp; Windermere</h4>
+          <p>England's largest lake, ringed by fells. A boat trip on the water is an easy, unhurried way to see the district without a long walk.</p>
+          <div class="tags"><span class="tag tag-nature">Lake</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Windermere" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#dcfce7;">🏔️</div>
+        <div class="stop-content">
+          <h4>A fell walk out of Grasmere</h4>
+          <p>Short or long depending on energy &mdash; the paths above Grasmere give the classic Lakeland view with far fewer crowds than Scafell Pike.</p>
+          <div class="tags"><span class="tag tag-nature">Fell walk</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Grasmere" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div id="d911sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#e0e7ff; color:#3730a3;">Day 9&ndash;11</div>
+      <div class="card-title"><h3>Edinburgh &amp; the Highlands</h3><p>The longest leg of the trip</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dbeafe;">🏰</div>
+        <div class="stop-content">
+          <h4>Edinburgh Castle &amp; the Old Town</h4>
+          <p>A full day is not too much &mdash; see the London/Edinburgh day guides for the detailed breakdown.</p>
+          <div class="tags"><span class="tag tag-history">History</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Edinburgh+Castle" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div><div class="stop">
+        <div class="stop-icon" style="background:#dcfce7;">🏞️</div>
+        <div class="stop-content">
+          <h4>Glencoe &amp; Loch Ness</h4>
+          <p>The road north through Glencoe is one of the most dramatic drives in Britain. Loch Ness rewards a slow half-day rather than a quick photo stop.</p>
+          <div class="tags"><span class="tag tag-nature">Highlands</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=Glencoe" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div id="d1213sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#fee2e2; color:#991b1b;">Day 12&ndash;13</div>
+      <div class="card-title"><h3>York</h3><p>Medieval streets on the way south</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dbeafe;">⛪</div>
+        <div class="stop-content">
+          <h4>York Minster &amp; the Shambles</h4>
+          <p>One of the finest Gothic cathedrals in Europe, and a medieval street so narrow the upper floors nearly touch. A good, calm final stop before the drive or train back to London.</p>
+          <div class="tags"><span class="tag tag-history">Medieval</span></div>
+          <a class="map-link" href="https://maps.google.com/?q=York+Minster" target="_blank">📍 Google Maps ↗</a>
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div id="d14sec" class="section">
+  <div class="card">
+    <div class="card-header" onclick="toggle(this)">
+      <div class="day-badge" style="background:#185FA5; color:white;">Day 14</div>
+      <div class="card-title"><h3>Back to London</h3><p>Loop closes</p></div>
+      <span class="chevron">▾</span>
+    </div>
+    <div class="card-body">
+      <div class="stop">
+        <div class="stop-icon" style="background:#dbeafe;">🚆</div>
+        <div class="stop-content">
+          <h4>Return south</h4>
+          <p>Return the hire car or take the direct train back into London &mdash; either way, a shorter final travel day than the Highlands leg.</p>
+          <div class="tags"><span class="tag tag-tip">Travel day</span></div>
+          
+        </div>
+      </div>
+    </div>
+  </div></div>
+<div id="tips" class="section"><div class="tip-section"><h3>🚗 Driving on the left</h3><ul><li>Roundabouts go clockwise, give way to the right</li><li>Single-track roads in Wales and Scotland have passing places &mdash; pull in and let oncoming traffic through</li></ul></div><div class="tip-section"><h3>🚆 If going by rail</h3><ul><li>Book a BritRail pass before you land &mdash; cheaper than buying individual tickets on arrival</li><li>Reserve seats on longer legs (London&ndash;Edinburgh, Edinburgh&ndash;Inverness) especially in summer</li></ul></div><div class="tip-section"><h3>🏨 Booking accommodation</h3><ul><li>Book 2&ndash;3 nights ahead as you travel rather than the whole trip up front &mdash; keeps you flexible if a stop is better or worse than expected</li><li>The Highlands and the Lakes get busiest July&ndash;August</li></ul></div></div>
+<div class="cta-block">
+  <h3>Want a route built exactly like this &mdash; for you?</h3>
+  <p>This is one example. Tell us your dates, your pace, and what you're drawn to, and we build a route from scratch around it.</p>
+  <a href="../index.html#consult">Start Your Route &rarr;</a>
+</div>
+</div>
+
+<div style="background:#0C447C; color:rgba(255,255,255,0.7); text-align:center; padding:1.5rem; font-size:12px; margin-top:2rem;">
+  Holidays Live On &middot; A sample itinerary, not a fixed package<br>
+  <span style="color:rgba(255,255,255,0.5);">Every route is built from scratch, around you.</span>
+</div>
+
+<script>
+function showSection(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function toggle(header) {
+  header.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>
